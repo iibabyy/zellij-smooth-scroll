@@ -1,4 +1,4 @@
-# zellij-smooth-scroll
+# zjsmooth-scroll
 
 Animated scrolling for Zellij terminal panes, in the spirit of neovim's neoscroll.
 Scroll-mode half-page / page keys glide over ~150 ms instead of jumping, so you can
@@ -10,7 +10,7 @@ Zellij downloads the plugin from the latest GitHub release; use this location in
 config below:
 
 ```kdl
-smooth-scroll location="https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm"
+zjsmooth-scroll location="https://github.com/iibabyy/zjsmooth-scroll/releases/latest/download/zjsmooth-scroll.wasm"
 ```
 
 Zellij caches downloaded plugins by URL and doesn't fetch them again, so to pick up a
@@ -26,10 +26,10 @@ The plugin must be built for `wasm32-wasip1`:
 rustup target add wasm32-wasip1
 cargo build --release
 mkdir -p ~/.config/zellij/plugins
-cp target/wasm32-wasip1/release/zellij-smooth-scroll.wasm ~/.config/zellij/plugins/smooth-scroll.wasm
+cp target/wasm32-wasip1/release/zjsmooth-scroll.wasm ~/.config/zellij/plugins/zjsmooth-scroll.wasm
 ```
 
-Then use `location="file:~/.config/zellij/plugins/smooth-scroll.wasm"` instead.
+Then use `location="file:~/.config/zellij/plugins/zjsmooth-scroll.wasm"` instead.
 
 `Cargo.toml` depends on the local `../zellij/zellij-tile` checkout; switch it to a
 crates.io version of `zellij-tile` matching your Zellij if you don't have one.
@@ -38,7 +38,7 @@ crates.io version of `zellij-tile` matching your Zellij if you don't have one.
 
 ```kdl
 plugins {
-    smooth-scroll location="https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm" {
+    zjsmooth-scroll location="https://github.com/iibabyy/zjsmooth-scroll/releases/latest/download/zjsmooth-scroll.wasm" {
         duration_ms 150      // animation length, 0 = no animation
         frame_ms 16          // tick interval
         easing "quadratic"   // linear | quadratic | cubic | sine
@@ -46,15 +46,15 @@ plugins {
 }
 
 load_plugins {
-    smooth-scroll
+    zjsmooth-scroll
 }
 
 keybinds {
     scroll {
-        bind "u" { MessagePlugin "smooth-scroll" { name "smooth-scroll"; payload "half_up"; }; }
-        bind "d" { MessagePlugin "smooth-scroll" { name "smooth-scroll"; payload "half_down"; }; }
-        bind "Ctrl b" "PageUp" "left" "h" { MessagePlugin "smooth-scroll" { name "smooth-scroll"; payload "page_up"; }; }
-        bind "Ctrl f" "PageDown" "right" "l" { MessagePlugin "smooth-scroll" { name "smooth-scroll"; payload "page_down"; }; }
+        bind "u" { MessagePlugin "zjsmooth-scroll" { name "zjsmooth-scroll"; payload "half_up"; }; }
+        bind "d" { MessagePlugin "zjsmooth-scroll" { name "zjsmooth-scroll"; payload "half_down"; }; }
+        bind "Ctrl b" "PageUp" "left" "h" { MessagePlugin "zjsmooth-scroll" { name "zjsmooth-scroll"; payload "page_up"; }; }
+        bind "Ctrl f" "PageDown" "right" "l" { MessagePlugin "zjsmooth-scroll" { name "zjsmooth-scroll"; payload "page_down"; }; }
     }
 }
 ```
@@ -68,7 +68,7 @@ shows the permission prompt the first time the background instance loads; answer
 If no prompt appears, open the plugin once and grant it there:
 
 ```sh
-zellij plugin --floating -- https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm
+zellij plugin --floating -- https://github.com/iibabyy/zjsmooth-scroll/releases/latest/download/zjsmooth-scroll.wasm
 ```
 
 The pane shows "permissions granted — you can close this pane". Re-do this after

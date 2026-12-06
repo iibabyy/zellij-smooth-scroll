@@ -3004,13 +3004,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "zellij-smooth-scroll"
-version = "0.1.0"
-dependencies = [
- "zellij-tile",
-]
-
-[[package]]
 name = "zellij-tile"
 version = "0.47.0"
 dependencies = [
@@ -3165,6 +3158,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "zjsmooth-scroll"
+version = "0.1.0"
+dependencies = [
+ "zellij-tile",
 ]
 
 [[package]]

@@ -112,9 +112,9 @@ impl ZellijPlugin for State {
 
     fn render(&mut self, _rows: usize, _cols: usize) {
         if self.permissions_granted {
-            println!("smooth-scroll: permissions granted — you can close this pane");
+            println!("zjsmooth-scroll: permissions granted — you can close this pane");
         } else {
-            println!("smooth-scroll: waiting for permissions");
+            println!("zjsmooth-scroll: waiting for permissions");
         }
     }
 }
