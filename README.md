@@ -4,7 +4,21 @@ Animated scrolling for Zellij terminal panes, in the spirit of neovim's neoscrol
 Scroll-mode half-page / page keys glide over ~150 ms instead of jumping, so you can
 follow where you are. The final position is identical to the native keys.
 
-## Build
+## Install
+
+Zellij downloads the plugin from the latest GitHub release; use this location in the
+config below:
+
+```kdl
+smooth-scroll location="https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm"
+```
+
+Zellij caches downloaded plugins by URL and doesn't fetch them again, so to pick up a
+newer release, delete the cached `.wasm` (the all-digit file names in Zellij's cache
+directory, e.g. `~/Library/Caches/org.Zellij-Contributors.Zellij/` on macOS) and start a
+new session.
+
+## Build from source
 
 The plugin must be built for `wasm32-wasip1`:
 
@@ -15,6 +29,8 @@ mkdir -p ~/.config/zellij/plugins
 cp target/wasm32-wasip1/release/zellij-smooth-scroll.wasm ~/.config/zellij/plugins/smooth-scroll.wasm
 ```
 
+Then use `location="file:~/.config/zellij/plugins/smooth-scroll.wasm"` instead.
+
 `Cargo.toml` depends on the local `../zellij/zellij-tile` checkout; switch it to a
 crates.io version of `zellij-tile` matching your Zellij if you don't have one.
 
@@ -22,7 +38,7 @@ crates.io version of `zellij-tile` matching your Zellij if you don't have one.
 
 ```kdl
 plugins {
-    smooth-scroll location="file:~/.config/zellij/plugins/smooth-scroll.wasm" {
+    smooth-scroll location="https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm" {
         duration_ms 150      // animation length, 0 = no animation
         frame_ms 16          // tick interval
         easing "quadratic"   // linear | quadratic | cubic | sine
@@ -52,11 +68,11 @@ shows the permission prompt the first time the background instance loads; answer
 If no prompt appears, open the plugin once and grant it there:
 
 ```sh
-zellij plugin --floating -- file:~/.config/zellij/plugins/smooth-scroll.wasm
+zellij plugin --floating -- https://github.com/iibabyy/zellij-smooth-scroll/releases/latest/download/smooth-scroll.wasm
 ```
 
 The pane shows "permissions granted — you can close this pane". Re-do this after
-moving the `.wasm` to a different path.
+changing the plugin location.
 
 ## Tests
 
